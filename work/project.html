@@ -157,7 +157,11 @@
             fig.className = 'project-gallery-item';
             var img = document.createElement('img');
             img.src = renderProjectImageUrl(project.folder, file);
-            img.alt = (project.title || '') + ' — ' + (idx + 1);
+            img.alt =
+              (project.title || '') +
+              (project.tag ? ' – ' + project.tag : '') +
+              ' design by Shilpkarr architects, image ' +
+              (idx + 1);
             img.loading = idx === 0 ? 'eager' : 'lazy';
             img.decoding = 'async';
             img.width = 900;

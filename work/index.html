@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Work | Shilpkarr Architecture &amp; Interior Portfolio</title>
-    <meta name="description" content="Shilpkarr portfolio — residential and commercial architecture, interior renders, and elevations from Sirsa, Hisar, Panipat, Mohali, and across North India.">
+    <meta name="description" content="Portfolio of Shilpkarr architects — house elevations, home interiors, office and shop designs in Sirsa, Hisar, Panipat, Mohali and across Haryana &amp; Punjab.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://shilpkarr.in/work/">
     <meta property="og:type" content="website">
@@ -81,6 +81,9 @@
           if (!cover) return;
           var src = renderProjectImageUrl(p.folder, cover);
           var tagAll = (p.tag || '').replace(/"/g, '&quot;');
+          var altText = ((p.title || '') + (p.tag ? ' – ' + p.tag : '') + ' by Shilpkarr architects')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '');
 
           var a = document.createElement('a');
           a.className = 'work-card work-card--link';
@@ -88,7 +91,7 @@
           a.innerHTML =
             '<div class="work-card-image"><img src="' +
             src +
-            '" alt="" loading="lazy" decoding="async" width="400" height="300"></div>' +
+            '" alt="' + altText + '" loading="lazy" decoding="async" width="400" height="300"></div>' +
             '<div class="work-card-content"><span class="work-card-tag" data-tag-all="' +
             tagAll +
             '">' +
